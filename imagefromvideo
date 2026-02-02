@@ -1,0 +1,27 @@
+import cv2
+import os
+
+# Folder jahan images hai
+image_folder = "frames"
+output_video = "output_video.avi"
+
+# Get all images and sort them
+images = [img for img in os.listdir(image_folder) if img.endswith(".jpg")]
+images.sort()  # ensure correct order
+
+# Read first image to get size
+frame = cv2.imread(os.path.join(image_folder, images[0]))
+height, width, layers = frame.shape
+size = (width, height)
+
+# Video writer
+out = cv2.VideoWriter(output_video, cv2.VideoWriter_fourcc(*'XVID'), 20, size)
+# 20 = FPS, change if needed
+
+for image_name in images:
+    img_path = os.path.join(image_folder, image_name)
+    frame = cv2.imread(img_path)
+    out.write(frame)  # write frame to video
+
+out.release()
+print(f"Video saved as {output_video}")
